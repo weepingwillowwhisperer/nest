@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nest · Weeping Willow Whisperer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bone:        #F8F6F4;
+      --warm-white:  #FAF8F5;
+      --stone:       #D9D5D0;
+      --fog:         #C4C0BB;
+      --charcoal:    #2D2D2D;
+      --ink:         #1A1A1A;
+      --moss:        #AAB7A4;
+      --moss-light:  #CDD6C9;
+      --moss-pale:   #E4EBE2;
+      --moss-deep:   #7A8C75;
+      --moss-text:   #5C6E58;
+      --rule:        rgba(170,183,164,0.25);
+      --rule-strong: rgba(170,183,164,0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bone);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── FADE IN ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+    .fade-1 { animation-delay: 0.1s; }
+    .fade-2 { animation-delay: 0.25s; }
+    .fade-3 { animation-delay: 0.4s; }
+    .fade-4 { animation-delay: 0.55s; }
+    .fade-5 { animation-delay: 0.7s; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(248,246,244,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 2.5rem;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--moss-deep);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fog);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--moss-text); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: calc(100vh - 52px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 0 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'NEST';
+      position: absolute;
+      right: -0.05em;
+      top: 50%;
+      transform: translateY(-55%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(18rem, 30vw, 36rem);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(170,183,164,0.15);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .hero-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 700px;
+      padding: 5rem 0 3rem;
+    }
+
+    .hero-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--moss);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1.75rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--moss-deep);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.85;
+      max-width: 52ch;
+      margin-bottom: 3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border: 1px solid;
+      transition: all 0.2s;
+      cursor: pointer;
+      background: none;
+    }
+
+    .btn-primary {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--moss-deep);
+      border-color: var(--moss-deep);
+    }
+
+    .btn-ghost {
+      border-color: var(--stone);
+      color: var(--charcoal);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--moss);
+      color: var(--moss-text);
+    }
+
+    .hero-scroll {
+      padding: 2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fog);
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 32px;
+      background: var(--moss-light);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.3; }
+      50%       { opacity: 1; }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 6rem 2.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--rule-strong);
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+
+    p { line-height: 1.8; margin-bottom: 1rem; }
+
+    /* ─── WHO THIS IS FOR ─── */
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 3rem;
+      border: 1px solid var(--stone);
+    }
+
+    .who-card {
+      padding: 2rem 2.25rem;
+      border-right: 1px solid var(--stone);
+      border-bottom: 1px solid var(--stone);
+      transition: background 0.2s;
+    }
+
+    .who-card:nth-child(2n) { border-right: none; }
+    .who-card:nth-last-child(-n+2) { border-bottom: none; }
+
+    .who-card:hover { background: var(--moss-pale); }
+
+    .who-icon {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .who-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .who-card p {
+      font-size: 0.88rem;
+      color: #555;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* ─── WHAT NEST DOES ─── */
+    .what-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .what-statement {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--ink);
+      position: sticky;
+      top: 80px;
+    }
+
+    .what-statement::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--moss);
+      margin-bottom: 1.5rem;
+    }
+
+    .what-points {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .what-point {
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .what-point:first-child { border-top: 1px solid var(--rule); }
+
+    .what-point h3 {
+      font-size: 1.05rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .what-point p {
+      font-size: 0.9rem;
+      color: #555;
+      margin: 0;
+      max-width: 60ch;
+    }
+
+    /* ─── CATEGORIES ─── */
+    .categories {
+      background: var(--ink);
+      color: var(--bone);
+    }
+
+    .categories .section-label { color: var(--moss-light); }
+    .categories .section-label::after { background: rgba(205,214,201,0.3); }
+    .categories h2 { color: var(--bone); }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.08);
+      margin-top: 3rem;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .cat-card {
+      background: var(--ink);
+      padding: 2.25rem 2rem;
+      transition: background 0.25s;
+      cursor: default;
+    }
+
+    .cat-card:hover { background: #252525; }
+
+    .cat-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--moss);
+      margin-bottom: 1.25rem;
+    }
+
+    .cat-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--bone);
+      margin-bottom: 0.6rem;
+    }
+
+    .cat-card p {
+      font-size: 0.83rem;
+      color: rgba(248,246,244,0.55);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .cat-tags {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .cat-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(170,183,164,0.3);
+      color: var(--moss-light);
+      padding: 0.2rem 0.5rem;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .tiers {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .tier {
+      display: grid;
+      grid-template-columns: 180px 1fr auto;
+      gap: 2.5rem;
+      align-items: start;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tier:first-child { border-top: 1px solid var(--rule); }
+
+    .tier-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tier-free .tier-label { color: var(--moss-text); }
+    .tier-paid .tier-label { color: var(--charcoal); }
+    .tier-addon .tier-label { color: #8A8A8A; }
+    .tier-consult .tier-label { color: var(--charcoal); }
+
+    .tier-body h3 {
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .tier-body p {
+      font-size: 0.88rem;
+      color: #666;
+      margin: 0;
+      max-width: 55ch;
+    }
+
+    .tier-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--moss-deep);
+      white-space: nowrap;
+      padding-top: 0.25rem;
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--stone);
+      background: none;
+      color: var(--fog);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--moss);
+      color: var(--moss-text);
+      background: var(--moss-pale);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--stone);
+      border: 1px solid var(--stone);
+    }
+
+    .product-card {
+      background: var(--bone);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .product-card:hover { background: var(--warm-white); }
+
+    .product-card.is-free {
+      background: var(--moss-pale);
+    }
+
+    .product-card.is-free:hover { background: #dae5d7; }
+
+    .product-badge {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+    }
+
+    .badge-free {
+      background: var(--moss);
+      color: #fff;
+    }
+
+    .badge-new {
+      background: var(--ink);
+      color: var(--bone);
+    }
+
+    .product-cat {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .product-sub {
+      font-size: 0.83rem;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule-strong);
+      padding-top: 1rem;
+      margin-top: auto;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .product-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--charcoal);
+    }
+
+    .product-price.free-price {
+      color: var(--moss-text);
+      font-weight: 500;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .link-preview,
+    .link-buy {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid;
+      transition: all 0.2s;
+    }
+
+    .link-preview {
+      border-color: var(--stone);
+      color: var(--fog);
+    }
+
+    .link-preview:hover {
+      border-color: var(--moss);
+      color: var(--moss-text);
+    }
+
+    .link-buy {
+      border-color: var(--moss);
+      color: var(--moss-text);
+      background: none;
+    }
+
+    .link-buy:hover {
+      background: var(--moss);
+      color: #fff;
+    }
+
+    .link-download {
+      border-color: var(--moss-deep);
+      background: var(--moss-deep);
+      color: #fff;
+    }
+
+    .link-download:hover {
+      background: var(--moss-text);
+      border-color: var(--moss-text);
+    }
+
+    /* ─── ADDONS ─── */
+    .addon-note {
+      border: 1px solid var(--moss-light);
+      background: var(--moss-pale);
+      padding: 2rem 2.5rem;
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .addon-note h3 {
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .addon-note p {
+      font-size: 0.85rem;
+      color: #555;
+      margin: 0;
+    }
+
+    /* ─── CONSULT ─── */
+    .consult-block {
+      background: var(--warm-white);
+      border: 1px solid var(--stone);
+      padding: 3.5rem;
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .consult-block h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .consult-block p {
+      font-size: 0.92rem;
+      color: #555;
+      max-width: 55ch;
+      margin: 0;
+    }
+
+    /* ─── RESOURCES ─── */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--stone);
+      border: 1px solid var(--stone);
+      margin-top: 3rem;
+    }
+
+    .resource-card {
+      background: var(--bone);
+      padding: 1.75rem 2rem;
+      transition: background 0.2s;
+    }
+
+    .resource-card:hover { background: var(--warm-white); }
+
+    .resource-type {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+      margin-bottom: 0.6rem;
+    }
+
+    .resource-card h3 {
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .resource-card p {
+      font-size: 0.82rem;
+      color: #777;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .resource-flag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--stone);
+      color: var(--fog);
+      padding: 0.15rem 0.45rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: end;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      color: var(--fog);
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fog);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--moss-text); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+      .hero { padding: 0 1.25rem; }
+      section { padding: 4rem 1.25rem; }
+      .hero::before { display: none; }
+      .what-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .what-statement { position: static; font-size: 1.35rem; }
+      .cat-grid { grid-template-columns: 1fr; }
+      .who-grid { grid-template-columns: 1fr; }
+      .tier { grid-template-columns: 1fr; gap: 0.75rem; }
+      .tier-price { text-align: left; }
+      .resources-grid { grid-template-columns: 1fr; }
+      .consult-block { grid-template-columns: 1fr; gap: 1.5rem; padding: 2rem; }
+      .addon-note { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .products-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 520px) {
+      h1 { font-size: 2.6rem; }
+      h2 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="nav-logo">Weeping Willow <span>Whisperer</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="#" class="active">Nest</a></li>
+    <li><a href="#">Academy</a></li>
+    <li><a href="#">Wayfinder</a></li>
+    <li><a href="#">Studio</a></li>
+    <li><a href="#">Workshop</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-body">
+    <div class="hero-kicker fade fade-1">Willow · Nest</div>
+    <h1 class="fade fade-2">Reduce<br>the noise<br><em>first.</em></h1>
+    <p class="hero-sub fade fade-3">
+      Tools for people who are already doing their best —
+      inside systems that weren't built for how they actually live.
+      Not optimization. Not improvement. Relief.
+    </p>
+    <div class="hero-actions fade fade-4">
+      <a href="#products" class="btn btn-primary">See all tools</a>
+      <a href="#what-nest-does" class="btn btn-ghost">What Nest is</a>
+    </div>
+  </div>
+  <div class="hero-scroll fade fade-5">Scroll to explore</div>
+</div>
+
+<!-- WHO THIS IS FOR -->
+<section id="who">
+  <div class="section-inner">
+    <div class="section-label">Who this is for</div>
+    <h2>Everyone is welcome here.<br>Especially when it's hard.</h2>
+    <p style="max-width:60ch; color:#555;">
+      Nest doesn't require a diagnosis, a label, or an explanation.
+      Whatever your capacity, whatever your age, whatever is making life feel too heavy right now —
+      there's something here that starts where you actually are.
+    </p>
+
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">Children &amp; teens</div>
+        <h3>When the world feels too loud</h3>
+        <p>Tools designed for younger people navigating overwhelm, big feelings, sensory difficulty, or home environments that don't quite fit.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">Young adults</div>
+        <h3>Building a life from scratch</h3>
+        <p>For people leaving familiar structures and figuring out home, relationships, and how to function without a clear manual.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">Adults &amp; families</div>
+        <h3>Carrying more than shows</h3>
+        <p>Caregivers, parents, partners — people holding the household together while managing their own capacity at the same time.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">Elderly &amp; aging</div>
+        <h3>When life asks for adjustment</h3>
+        <p>Practical, gentle tools for navigating changing needs, new dependencies, and home environments that need to adapt.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">Disabled &amp; chronically ill</div>
+        <h3>Systems built for how you actually are</h3>
+        <p>Not workarounds. Real tools that start from limited energy, variable capacity, and a body or mind that doesn't follow conventional rules.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">Neurodivergent minds</div>
+        <h3>Different, not broken</h3>
+        <p>Everything here is built with neurodivergent experience as the default, not the exception. No fixing. Just structure that fits.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT NEST DOES -->
+<section id="what-nest-does">
+  <div class="section-inner">
+    <div class="section-label">What Nest does</div>
+    <div class="what-layout">
+      <div class="what-statement">
+        "Before growth, there has to be space."
+      </div>
+      <div class="what-points">
+        <div class="what-point">
+          <h3>Stabilization before improvement</h3>
+          <p>Nest doesn't ask you to improve. It asks what structure would actually help, given how things actually are. Relief first. Everything else after.</p>
+        </div>
+        <div class="what-point">
+          <h3>Tools, not advice</h3>
+          <p>No motivational language. No "you've got this." Concrete, usable tools designed for real conditions — not imaginary ones where you have more energy than you do.</p>
+        </div>
+        <div class="what-point">
+          <h3>Start free. Go deeper when it helps.</h3>
+          <p>Every category has a free version to preview and download. Paid editions exist for people who need something more specialized, more extensive, or more personal.</p>
+        </div>
+        <div class="what-point">
+          <h3>Not for business</h3>
+          <p>Nest is for personal and family life. Homes, relationships, health, daily function. Nothing here is optimizing a revenue stream.</p>
+        </div>
+        <div class="what-point">
+          <h3>Systems, not shame</h3>
+          <p>The answer is always structural. Never moral. Nest doesn't ask why you haven't managed something yet. It asks what would make it possible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <div class="section-inner">
+    <div class="section-label">Categories</div>
+    <h2>What you'll find here</h2>
+    <p style="color:rgba(248,246,244,0.55); max-width:58ch;">
+      Nest is organized by life area, not by diagnosis or stage. Browse what feels relevant right now.
+    </p>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-num">01</div>
+        <h3>Home &amp; Organizing</h3>
+        <p>Systems for low-energy households. Gentle cleaning plans, command centers, pantry guides, and home resets that work when you're depleted.</p>
+        <div class="cat-tags">
+          <span class="cat-tag">Planners</span>
+          <span class="cat-tag">Checklists</span>
+          <span class="cat-tag">Stickers</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-num">02</div>
+        <h3>Personal &amp; Family</h3>
+        <p>Relationships, boundaries, household dynamics. Tools for navigating the people closest to you — with honesty and without losing yourself.</p>
+        <div class="cat-tags">
+          <span class="cat-tag">Workbooks</span>
+          <span class="cat-tag">Scripts</span>
+          <span class="cat-tag">Guides</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-num">03</div>
+        <h3>Friendships</h3>
+        <p>For people who find relationships confusing, exhausting, or inconsistent. Tools for maintaining connection on limited social energy.</p>
+        <div class="cat-tags">
+          <span class="cat-tag">Guides</span>
+          <span class="cat-tag">Templates</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-num">04</div>
+        <h3>Health &amp; Body</h3>
+        <p>Practical advocacy, symptom tracking, insurance navigation, and tools for when your body stopped following the original plan.</p>
+        <div class="cat-tags">
+          <span class="cat-tag">Trackers</span>
+          <span class="cat-tag">Templates</span>
+          <span class="cat-tag">Guides</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-num">05</div>
+        <h3>Budget &amp; Home Economics</h3>
+        <p>Accessible financial tools. Household budgeting, expense tracking, and practical guides — written for real constraints, not ideal ones.</p>
+        <div class="cat-tags">
+          <span class="cat-tag">Calculators</span>
+          <span class="cat-tag">Trackers</span>
+          <span class="cat-tag">Guides</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-num">06</div>
+        <h3>Resources &amp; Directories</h3>
+        <p>Curated lists of support, accessibility guides, and referral information — including accessible neighbourhood guides for disabled and mobility-limited families.</p>
+        <div class="cat-tags">
+          <span class="cat-tag">Directories</span>
+          <span class="cat-tag">Reference</span>
+          <span class="cat-tag">Coming soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">How it works</div>
+    <h2>Start free. Deepen when you're ready.</h2>
+    <p style="max-width:58ch; color:#555;">
+      Every category starts with a free template — complete, usable, no strings. Paid editions are for people who need more depth, more specificity, or a version shaped around their actual situation.
+    </p>
+
+    <div class="tiers">
+      <div class="tier tier-free">
+        <div class="tier-label">Free · Preview &amp; Download</div>
+        <div class="tier-body">
+          <h3>Base template — free and unaltered</h3>
+          <p>A complete, standalone tool you can download and use immediately. No email required, no checkout, no conditions. The free version is not a preview — it's the real thing.</p>
+        </div>
+        <div class="tier-price">$0 · Direct download</div>
+      </div>
+      <div class="tier tier-paid">
+        <div class="tier-label">Paid · Specialized editions</div>
+        <div class="tier-body">
+          <h3>Deeper, expanded, or specific versions</h3>
+          <p>When the free template isn't enough — because the situation is more complex, the need is more particular, or more pages would actually help. Available on Payhip.</p>
+        </div>
+        <div class="tier-price">From $10 · via Payhip</div>
+      </div>
+      <div class="tier tier-addon">
+        <div class="tier-label">Add-ons</div>
+        <div class="tier-body">
+          <h3>Stickers, checklists &amp; companion tools</h3>
+          <p>Small, targeted additions to any template. Printable sticker sets, focused checklists, habit trackers, and prompt cards that work alongside the main tools.</p>
+        </div>
+        <div class="tier-price">From $4 · via Payhip</div>
+      </div>
+      <div class="tier tier-consult">
+        <div class="tier-label">1:1 Consultation</div>
+        <div class="tier-body">
+          <h3>Personalized session with the founder</h3>
+          <p>For people who need something adapted, customized, or built around a specific situation. Availability is limited and sessions are booked in advance. Not always open.</p>
+        </div>
+        <div class="tier-price">By availability</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-inner">
+    <div class="products-header">
+      <div>
+        <div class="section-label" style="margin-bottom:0.75rem;">Nest · Tools &amp; Guides</div>
+        <h2 style="margin-bottom:0;">Current catalog</h2>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('free', this)">Free</button>
+        <button class="filter-btn" onclick="filterProducts('guide', this)">Guides</button>
+        <button class="filter-btn" onclick="filterProducts('workbook', this)">Workbooks</button>
+        <button class="filter-btn" onclick="filterProducts('toolkit', this)">Toolkits</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+
+      <!-- FREE product -->
+      <div class="product-card is-free" data-type="free toolkit">
+        <span class="product-badge badge-free">Free · No checkout</span>
+        <div class="product-cat">Health · Advocacy</div>
+        <div class="product-title">Insurance Denial Response Template</div>
+        <div class="product-sub">A ready-to-send response for denied claims. Clear, firm, and formatted correctly — for when the system says no and you need to push back.</div>
+        <div class="product-footer">
+          <div class="product-price free-price">WIL-NES-TKT-001 · Free</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview link-download">↓ Download</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Mental Health · Recognition</div>
+        <div class="product-title">Behind Glass</div>
+        <div class="product-sub">Recognition for depersonalization. Names the experience with precision — not as diagnosis, as recognition. Language gentle enough to use with the people who love you.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-002 · $12</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Home · Energy</div>
+        <div class="product-title">The Low-Energy House</div>
+        <div class="product-sub">A home management system for limited capacity. Routines, maintenance, and household tasks mapped to what you actually have — not what you're supposed to.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-003 · $16</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Daily Life · Planning</div>
+        <div class="product-title">The Soft Structure Daily Planner</div>
+        <div class="product-sub">A daily planner for uncluttered, forgiving days. Designed for minds that don't fit standard planners — no time blocks, no pressure, no shame.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-004 · $14</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Relationships · Personal</div>
+        <div class="product-title">Boundaries That Actually Hold</div>
+        <div class="product-sub">Liveable limits for people who've had trouble keeping them. Not theory — practical language for real situations, with real people.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-005 · $16</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-type="workbook">
+        <div class="product-cat">Mental Load · Family</div>
+        <div class="product-title">The Mental Load Workbook</div>
+        <div class="product-sub">For people carrying more than shows. A structured way to map, name, and redistribute what's invisible but constant.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-WBK-001 · $22</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-type="toolkit">
+        <div class="product-cat">Home · Organizing</div>
+        <div class="product-title">The Gentle Command Center</div>
+        <div class="product-sub">A household snapshot for people managing too much at once. Who needs what, when, and how — without it living in your head.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-TKT-002 · $14</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Health · Body Change</div>
+        <div class="product-title">When Your Body Changed</div>
+        <div class="product-sub">Practical tools for adapting to illness, injury, or a shift in capacity. For when the original plan stopped working and no one gave you a new one.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-006 · $18</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Daily Life · Weekly</div>
+        <div class="product-title">The Willow Weekly</div>
+        <div class="product-sub">A gentle life overview for one-page weeks. Priorities, meals, moods — without the pressure of a full productivity system.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-007 · $10</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card" data-type="guide">
+        <div class="product-cat">Navigation · Decision</div>
+        <div class="product-title">When You Don't Know What to Do</div>
+        <div class="product-sub">A field guide for the space between paths. Not a decision-making framework — a way of sitting with uncertainty that names what's actually happening.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-GDE-001 · $18</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get PDF →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bundle -->
+      <div class="product-card" data-type="bundle">
+        <span class="product-badge badge-new">Bundle</span>
+        <div class="product-cat">Nest · Starter</div>
+        <div class="product-title">Nest Starter Bundle</div>
+        <div class="product-sub">Three Nest guides for people starting from depleted. Chosen for people who don't know where to begin — and shouldn't have to figure that out right now.</div>
+        <div class="product-footer">
+          <div class="product-price">WIL-NES-BND-001 · $38</div>
+          <div class="product-actions">
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview">Preview</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-buy">Get bundle →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Add-ons note -->
+    <div class="addon-note">
+      <div>
+        <h3>Add-ons available for most tools</h3>
+        <p>Printable sticker sets, focused checklists, habit trackers, and companion prompt cards. Found alongside each product on Payhip.</p>
+      </div>
+      <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Browse add-ons →</a>
+    </div>
+
+    <!-- Honest House placeholder -->
+    <div style="margin-top:3rem; padding:2rem; border:1px dashed var(--stone); text-align:center;">
+      <div class="section-label" style="justify-content:center; margin-bottom:0.75rem;">Coming soon</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.4rem; color:var(--fog);">Nest · Honest House</h3>
+      <p style="color:#aaa; font-size:0.85rem; max-width:44ch; margin:0.5rem auto 0;">Tools for parents and teenagers navigating honest conversations. In development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section style="background: var(--warm-white);">
+  <div class="section-inner">
+    <div class="section-label">Resources</div>
+    <h2>Knowledge &amp; reference</h2>
+    <p style="max-width:58ch; color:#555;">
+      Free reference material — not products, not upsells. Things worth knowing and having access to.
+    </p>
+
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="resource-type">Directory</div>
+        <h3>Disability support services</h3>
+        <p>National and state-level resources for disabled people navigating housing, health, and benefits.</p>
+        <span class="resource-flag">Free · Reference</span>
+      </div>
+      <div class="resource-card">
+        <div class="resource-type">Guide</div>
+        <h3>Accessible neighbourhoods</h3>
+        <p>A growing guide to walkability, transit access, and infrastructure for mobility-limited families. Regional focus.</p>
+        <span class="resource-flag">Coming soon</span>
+      </div>
+      <div class="resource-card">
+        <div class="resource-type">Reference</div>
+        <h3>Insurance &amp; benefits navigation</h3>
+        <p>What to do when you're denied, delayed, or ignored. Plain-language explanations of rights and processes.</p>
+        <span class="resource-flag">Free · Reference</span>
+      </div>
+      <div class="resource-card">
+        <div class="resource-type">Directory</div>
+        <h3>Neurodivergence support</h3>
+        <p>Assessment pathways, community resources, and practical guides for newly identified adults and families.</p>
+        <span class="resource-flag">Free · Reference</span>
+      </div>
+      <div class="resource-card">
+        <div class="resource-type">Reference</div>
+        <h3>Home economics basics</h3>
+        <p>Budgeting for variable income, household expense mapping, and accessible financial literacy — no jargon.</p>
+        <span class="resource-flag">Free · Reference</span>
+      </div>
+      <div class="resource-card">
+        <div class="resource-type">Coming</div>
+        <h3>Mortgage &amp; housing calculators</h3>
+        <p>Interactive tools for accessible home-buying — including calculators for modified accessibility costs and grants.</p>
+        <span class="resource-flag">Planned · Post-launch</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATION -->
+<section>
+  <div class="section-inner">
+    <div class="consult-block">
+      <div>
+        <div class="section-label" style="margin-bottom:1rem;">1:1 Consultation</div>
+        <h2>When the template isn't enough</h2>
+        <p>
+          Sometimes what's needed is something shaped specifically around your situation.
+          A single session to map what's not working, adapt an existing tool, or build something new.
+          Availability is limited. Sessions are booked in advance and are not always open.
+        </p>
+        <p style="margin-top:0.75rem; font-size:0.82rem; color:#888;">
+          Session with Candan Üstün, founder · Weeping Willow Whisperer
+        </p>
+      </div>
+      <div>
+        <a href="https://calendly.com/weepingwillowwhisperer/30min" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Check availability</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Weeping Willow Whisperer LLC</div>
+    <div class="footer-sub">Nest · weepingwillowwhisperer.net · © 2026</div>
+  </div>
+  <div class="footer-links">
+    <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer">Payhip</a>
+
+    <a href="https://candanication.etsy.com" target="_blank" rel="noopener noreferrer">Etsy</a>
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">Refund Policy</a>
+  </div>
+</footer>
+
+<script>
+  function filterProducts(type, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.product-card').forEach(card => {
+      if (type === 'all') {
+        card.style.display = '';
+        return;
+      }
+      const types = (card.dataset.type || '').split(' ');
+      card.style.display = types.includes(type) ? '' : 'none';
+    });
+
+    // re-stitch grid background for hidden items
+    const grid = document.getElementById('products-grid');
+    const visible = grid.querySelectorAll('.product-card:not([style*="none"])');
+    if (visible.length === 0) grid.style.background = 'transparent';
+    else grid.style.background = 'var(--stone)';
+  }
+</script>
+
+</body>
+</html>
