@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nest · Weeping Willow Whisperer</title>
+  <meta name="description" content="Nest is a quiet library of tools and guides for people doing their best inside systems that weren't built for how they actually live. Relief first — not optimization.">
+  <meta name="theme-color" content="#F8F6F4">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nest · Weeping Willow Whisperer">
+  <meta property="og:description" content="Tools for people who are already doing their best — inside systems that weren't built for how they actually live. Relief first.">
+  <meta property="og:site_name" content="Weeping Willow Whisperer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nest · Weeping Willow Whisperer">
+  <meta name="twitter:description" content="Tools for people who are already doing their best — inside systems that weren't built for how they actually live.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23F8F6F4'/><path d='M16 6c-3 6-7 8-7 13a7 7 0 0 0 14 0c0-5-4-7-7-13z' fill='%237A8C75'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -12,7 +25,8 @@
       --bone:        #F8F6F4;
       --warm-white:  #FAF8F5;
       --stone:       #D9D5D0;
-      --fog:         #C4C0BB;
+      --fog:         #6E6964;
+      --fog-soft:    #A8A49F;
       --charcoal:    #2D2D2D;
       --ink:         #1A1A1A;
       --moss:        #AAB7A4;
@@ -22,6 +36,38 @@
       --moss-text:   #5C6E58;
       --rule:        rgba(170,183,164,0.25);
       --rule-strong: rgba(170,183,164,0.5);
+    }
+
+    /* ─── A11Y ─── */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--bone);
+      padding: 0.75rem 1rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      z-index: 1000;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 0.5rem;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--moss-deep);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade { opacity: 1; animation: none; }
+      .hero-scroll::before { animation: none; opacity: 0.6; }
+      * { transition: none !important; }
     }
 
     html { scroll-behavior: smooth; }
@@ -95,6 +141,18 @@
 
     .nav-links a:hover,
     .nav-links a.active { color: var(--moss-text); }
+
+    .nav-links a.nav-soon {
+      color: var(--fog-soft);
+      cursor: not-allowed;
+      position: relative;
+    }
+    .nav-links a.nav-soon::after {
+      content: '·';
+      margin-left: 0.35rem;
+      color: var(--moss);
+    }
+    .nav-links a.nav-soon:hover { color: var(--fog-soft); }
 
     /* ─── HERO ─── */
     .hero {
@@ -867,18 +925,22 @@
 </head>
 <body>
 
+<a class="skip-link" href="#main">Skip to content</a>
+
 <!-- NAV -->
-<nav>
-  <a href="/" class="nav-logo">Weeping Willow <span>Whisperer</span></a>
+<nav aria-label="Primary">
+  <a href="./" class="nav-logo">Weeping Willow <span>Whisperer</span></a>
   <ul class="nav-links">
-    <li><a href="/">Home</a></li>
-    <li><a href="#" class="active">Nest</a></li>
-    <li><a href="#">Academy</a></li>
-    <li><a href="#">Wayfinder</a></li>
-    <li><a href="#">Studio</a></li>
-    <li><a href="#">Workshop</a></li>
+    <li><a href="./">Home</a></li>
+    <li><a href="./" class="active" aria-current="page">Nest</a></li>
+    <li><a href="#" aria-disabled="true" class="nav-soon">Academy</a></li>
+    <li><a href="#" aria-disabled="true" class="nav-soon">Wayfinder</a></li>
+    <li><a href="#" aria-disabled="true" class="nav-soon">Studio</a></li>
+    <li><a href="#" aria-disabled="true" class="nav-soon">Workshop</a></li>
   </ul>
 </nav>
+
+<main id="main">
 
 <!-- HERO -->
 <div class="hero">
@@ -1125,7 +1187,7 @@
         <div class="product-footer">
           <div class="product-price free-price">WIL-NES-TKT-001 · Free</div>
           <div class="product-actions">
-            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-preview link-download">↓ Download</a>
+            <a href="https://payhip.com/weepingwillow" target="_blank" rel="noopener noreferrer" class="link-download" aria-label="Download Insurance Denial Response Template (free)">↓ Download</a>
           </div>
         </div>
       </div>
@@ -1286,7 +1348,7 @@
     <div style="margin-top:3rem; padding:2rem; border:1px dashed var(--stone); text-align:center;">
       <div class="section-label" style="justify-content:center; margin-bottom:0.75rem;">Coming soon</div>
       <h3 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:1.4rem; color:var(--fog);">Nest · Honest House</h3>
-      <p style="color:#aaa; font-size:0.85rem; max-width:44ch; margin:0.5rem auto 0;">Tools for parents and teenagers navigating honest conversations. In development.</p>
+      <p style="color:#6E6964; font-size:0.85rem; max-width:44ch; margin:0.5rem auto 0;">Tools for parents and teenagers navigating honest conversations. In development.</p>
     </div>
   </div>
 </section>
@@ -1364,6 +1426,8 @@
   </div>
 </section>
 
+</main>
+
 <!-- FOOTER -->
 <footer>
   <div>
@@ -1381,6 +1445,11 @@
 </footer>
 
 <script>
+  // Disabled nav links shouldn't jump to top
+  document.querySelectorAll('a[aria-disabled="true"]').forEach(a => {
+    a.addEventListener('click', e => e.preventDefault());
+  });
+
   function filterProducts(type, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
